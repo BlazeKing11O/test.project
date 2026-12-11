@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FAF9F4">
+<meta name="description" content="Momentum — a local-first habit & task tracker with streaks, calendar, focus timer and stats. No account, no server, your data stays on this device.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Mulish:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+<title>Momentum · Habit &amp; Task Tracker</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>★</text></svg>">
+<link rel="stylesheet" href="styles.css">
+<meta name="apple-mobile-web-app-title" content="Momentum">
+</head>
+<body>
+<!-- ================= AUTH / SIGN IN ================= -->
+<main id="view-auth" class="auth-screen">
+  <div class="auth-grid">
+    <section class="auth-left">
+      <div class="auth-brand">
+        <div class="logo"><span class="material-symbols-outlined">check</span></div>
+        <div>
+          <div class="auth-brand-name">Cairn</div>
+          <div class="auth-brand-sub">Habit &amp; Task Tracker</div>
+        </div>
+      </div>
+      <div class="auth-headline-wrap">
+        <h1 class="auth-h1">Calm daily focus, without the noise.</h1>
+        <p class="auth-lede">Check off daily habits, keep today's tasks clear, and run unhurried focus sessions in one quiet workspace.</p>
+      </div>
+      <div class="auth-snapshot">
+        <div class="auth-snap-head">
+          <div>
+            <h2 class="auth-snap-title">Today's rhythm</h2>
+            <p class="auth-snap-date" id="authSnapDate"></p>
+          </div>
+          <span class="auth-badge" role="status"><span id="previewBadgeText">75% complete</span></span>
+        </div>
+        <div class="auth-snap-rows">
+          <button id="previewHabitToggle" type="button" aria-pressed="true" class="auth-snap-row auth-snap-toggle">
+            <span class="auth-snap-l">
+              <span id="previewHabitCheck" class="auth-snap-check"><span class="material-symbols-outlined" style="font-size:16px">check</span></span>
+              <span class="auth-snap-name">Morning hydration</span>
+            </span>
+            <span id="previewHabitStreak" class="auth-snap-meta">12d streak</span>
+          </button>
+          <div class="auth-snap-row">
+            <span class="auth-snap-l">
+              <span class="auth-snap-ic"><span class="material-symbols-outlined" style="font-size:15px">timer</span></span>
+              <span class="auth-snap-name">Draft Q1 product notes</span>
+            </span>
+            <span class="auth-snap-meta primary">25:00 focus</span>
+          </div>
+          <div class="auth-snap-row">
+            <span class="auth-snap-l">
+              <span class="auth-snap-ic fill"><span class="material-symbols-outlined" style="font-size:15px">menu_book</span></span>
+              <span class="auth-snap-name">Evening reading</span>
+            </span>
+            <span class="auth-snap-meta">20 / 20 min</span>
+          </div>
+        </div>
+        <div class="auth-snap-foot">
+          <span>Weekly consistency</span>
+          <span class="auth-cons-dots" id="authConsDots" aria-label=""></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="auth-right">
+      <article class="auth-card">
+        <div id="authTabs" class="auth-tabs" role="tablist" aria-label="Account access">
+          <button id="tabSignin" type="button" role="tab" aria-selected="true" aria-controls="panelSignin" class="auth-tab sel">Sign in</button>
+          <button id="tabSignup" type="button" role="tab" aria-selected="false" aria-controls="panelSignup" class="auth-tab">Create account</button>
+        </div>
+
+        <form id="panelSignin" class="auth-panel open" role="tabpanel" aria-labelledby="tabSignin" novalidate>
+          <div>
+            <h2 class="auth-panel-title">Welcome back</h2>
+            <p class="auth-panel-sub">Sign in to pick up today's habits and tasks.</p>
+          </div>
+          <div>
+            <label class="auth-label" for="signinEmail">Email address</label>
+            <input id="signinEmail" type="email" autocomplete="email" placeholder="you@cairn.app" required class="auth-input">
+          </div>
+          <div>
+            <div class="auth-pw-head">
+              <label class="auth-label" for="signinPassword" style="margin-bottom:0">Password</label>
+              <button id="forgotPasswordBtn" type="button" class="auth-forgot">Forgot password?</button>
+            </div>
+            <div class="auth-pw-wrap">
+              <input id="signinPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required class="auth-input">
+              <button type="button" data-toggle-password="signinPassword" aria-label="Show password" class="auth-eye"><span class="material-symbols-outlined" style="font-size:18px">visibility</span></button>
+            </div>
+          </div>
+          <label class="auth-checkrow">
+            <input id="rememberDevice" type="checkbox" checked class="auth-check">
+            <span>Keep me signed in on this device</span>
+          </label>
+          <div id="signinError" role="alert" class="auth-error"><span id="signinErrorText">Please enter both your email and password to sign in.</span></div>
+          <button type="submit" class="auth-primary">Sign in to workspace<span class="material-symbols-outlined" style="font-size:18px">arrow_forward</span></button>
+          <div class="auth-divider"><span>or</span></div>
+          <button type="button" class="auth-secondary auth-google">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;flex:none"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"></path><path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.24 0-5.99-2.19-6.97-5.13H1.03v3.14C3.05 21.19 7.21 24 12 24Z"></path><path fill="#FBBC05" d="M5.03 14.04c-.25-.74-.39-1.53-.39-2.34s.14-1.6.39-2.34V6.22H1.03C.37 7.53 0 9.01 0 11.7s.37 4.17 1.03 5.48l4-3.14Z"></path><path fill="#EA4335" d="M12 4.75c1.8 0 3.41.62 4.68 1.84l3.51-3.51C18.07 1.19 15.3 0 12 0 7.21 0 3.05 2.81 1.03 6.88l4 3.14C6.01 6.94 8.76 4.75 12 4.75Z"></path></svg>
+            <span>Continue with Google</span>
+          </button>
+        </form>
+
+        <form id="panelSignup" class="auth-panel" role="tabpanel" aria-labelledby="tabSignup" novalidate>
+          <div>
+            <h2 class="auth-panel-title">Create your space</h2>
+            <p class="auth-panel-sub">Start tracking habits and focus sessions in seconds.</p>
+          </div>
+          <div>
+            <label class="auth-label" for="signupName">Display name</label>
+            <input id="signupName" type="text" autocomplete="name" placeholder="How should Today greet you?" class="auth-input">
+          </div>
+          <div>
+            <label class="auth-label" for="signupEmail">Email address</label>
+            <input id="signupEmail" type="email" autocomplete="email" placeholder="you@domain.com" class="auth-input">
+          </div>
+          <div>
+            <label class="auth-label" for="signupPassword">Password</label>
+            <div class="auth-pw-wrap">
+              <input id="signupPassword" type="password" autocomplete="new-password" placeholder="Create a password" aria-describedby="signupPasswordHint" class="auth-input">
+              <button type="button" data-toggle-password="signupPassword" aria-label="Show password" class="auth-eye"><span class="material-symbols-outlined" style="font-size:18px">visibility</span></button>
+            </div>
+            <span id="signupPasswordHint" class="auth-hint">At least 8 characters.</span>
+          </div>
+          <button type="submit" class="auth-primary">Create account<span class="material-symbols-outlined" style="font-size:18px">arrow_forward</span></button>
+          <div class="auth-divider"><span>or</span></div>
+          <button type="button" class="auth-secondary auth-google">
+            <svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;flex:none"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"></path><path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.24 0-5.99-2.19-6.97-5.13H1.03v3.14C3.05 21.19 7.21 24 12 24Z"></path><path fill="#FBBC05" d="M5.03 14.04c-.25-.74-.39-1.53-.39-2.34s.14-1.6.39-2.34V6.22H1.03C.37 7.53 0 9.01 0 11.7s.37 4.17 1.03 5.48l4-3.14Z"></path><path fill="#EA4335" d="M12 4.75c1.8 0 3.41.62 4.68 1.84l3.51-3.51C18.07 1.19 15.3 0 12 0 7.21 0 3.05 2.81 1.03 6.88l4 3.14C6.01 6.94 8.76 4.75 12 4.75Z"></path></svg>
+            <span>Continue with Google</span>
+          </button>
+        </form>
+
+        <form id="panelReset" class="auth-panel" novalidate>
+          <div>
+            <button id="backToSigninBtn" type="button" class="auth-back"><span class="material-symbols-outlined" style="font-size:16px">arrow_back</span><span>Back to sign in</span></button>
+            <h2 class="auth-panel-title">Reset password</h2>
+            <p class="auth-panel-sub">Enter your email and we will send a sign-in link.</p>
+          </div>
+          <div>
+            <label class="auth-label" for="resetEmail">Email address</label>
+            <input id="resetEmail" type="email" autocomplete="email" placeholder="you@cairn.app" class="auth-input">
+          </div>
+          <div id="resetConfirmation" role="status" class="auth-confirm">If an account exists for that address, a reset link is on its way.</div>
+          <button type="submit" class="auth-primary">Send reset link</button>
+        </form>
+
+        <footer class="auth-card-foot">
+          <span>Saved locally on this device</span>
+          <button type="button" id="openTodayLink" class="auth-link">Open Today</button>
+        </footer>
+      </article>
+    </section>
+  </div>
+</main>
+
+<div class="app">
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar" id="appSidebar">
+    <div class="brand">
+      <div class="brand-lockup">
+        <div class="logo"><span class="material-symbols-outlined">check</span></div>
+        <div class="sidebar-label"><div class="name">Momentum</div><div class="tag">Habit &amp; Task Tracker</div></div>
+      </div>
+      <button type="button" class="sidebar-collapse-btn" data-action="sidebar-collapse" aria-label="Collapse sidebar" title="Collapse sidebar"><span class="material-symbols-outlined" style="font-size:18px">dock_to_left</span></button>
+    </div>
+    <nav aria-label="Main navigation" class="sidebar-nav">
+      <button class="navbtn active" data-action="nav" data-view="today"><span class="material-symbols-outlined ic" id="navTodayIcon">wb_sunny</span><span class="sidebar-label">Today</span><span class="nav-dot sidebar-label" aria-hidden="true"></span></button>
+      <button class="navbtn" data-action="nav" data-view="habits"><span class="material-symbols-outlined ic">local_fire_department</span><span class="sidebar-label">Habits</span><span class="badge nav-count sidebar-label" id="navHabitsCount">0</span><span class="nav-dot sidebar-label" aria-hidden="true"></span></button>
+      <button class="navbtn" data-action="nav" data-view="tasks"><span class="material-symbols-outlined ic">check_box</span><span class="sidebar-label">Tasks</span><span class="badge nav-count sidebar-label" id="navTasksCount">0</span><span class="nav-dot sidebar-label" aria-hidden="true"></span></button>
+      <button class="navbtn" data-action="nav" data-view="calendar"><span class="material-symbols-outlined ic">calendar_month</span><span class="sidebar-label">Calendar</span><span class="nav-dot sidebar-label" aria-hidden="true"></span></button>
+      <button class="navbtn" data-action="nav" data-view="stats"><span class="material-symbols-outlined ic">bar_chart</span><span class="sidebar-label">Stats &amp; Data</span><span class="nav-dot sidebar-label" aria-hidden="true"></span></button>
+      <button class="navbtn" data-action="nav-settings"><span class="material-symbols-outlined ic">settings</span><span class="sidebar-label">Settings</span><span class="nav-dot sidebar-label" aria-hidden="true"></span></button>
+    </nav>
+    <div class="side-spacer"></div>
+    <div class="sidebar-footer">
+      <div class="shortcuts-pop" id="shortcutsPop" role="dialog" aria-label="Keyboard shortcuts">
+        <div class="shortcuts-pop-head"><span>Keyboard shortcuts</span></div>
+        <div class="sc-row"><span>Search</span><kbd>/</kbd></div>
+        <div class="sc-row"><span>Jump to today</span><kbd>t</kbd></div>
+        <div class="sc-row"><span>Change day</span><span class="sc-keys"><kbd>←</kbd><kbd>→</kbd></span></div>
+        <div class="sc-row"><span>New task</span><kbd>n</kbd></div>
+      </div>
+      <div class="sidebar-footer-actions">
+        <button class="btn small sidebar-theme-btn" style="flex:1" data-action="theme-toggle" title="Choose a theme" aria-expanded="false" aria-haspopup="dialog"><span class="material-symbols-outlined" style="font-size:16px">contrast</span><span class="sidebar-label">Theme</span></button>
+        <button type="button" id="shortcutsTrigger" class="help-btn" data-action="shortcuts-toggle" aria-expanded="false" aria-label="Keyboard shortcuts" title="Keyboard shortcuts"><span class="material-symbols-outlined" style="font-size:17px">help</span></button>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- mobile top bar -->
+    <div class="topbar">
+      <div class="brand"><div class="logo"><span class="material-symbols-outlined">check</span></div><div><div class="name">Momentum</div></div></div>
+      <button class="iconbtn" data-action="focus-open" aria-label="Open focus timer"><span class="material-symbols-outlined" style="font-size:20px">schedule</span></button>
+      <button class="iconbtn" data-action="nav-settings" aria-label="Open settings"><span class="material-symbols-outlined" style="font-size:20px">settings</span></button><button class="iconbtn" data-action="theme-toggle" aria-label="Choose theme" aria-expanded="false" aria-haspopup="dialog"><span class="material-symbols-outlined" style="font-size:20px">contrast</span></button>
+    </div>
+
+    <!-- ================= TODAY ================= -->
+    <section class="view active" id="view-today">
+      <div class="view-head">
+        <div>
+          <h1 id="todayGreeting"><span id="greetingSalutation">Good morning</span><span id="greetingComma">, </span><span id="greetingName">Alex</span></h1>
+          <div class="today-subrow">
+            <span class="sub" id="todayDateLabel"></span>
+            <span class="day-switcher">
+              <button class="iconbtn" data-action="day-prev" aria-label="Previous day"><span class="material-symbols-outlined" style="font-size:16px">chevron_left</span></button>
+              <span class="todaylbl" id="cursorLabel">Today</span>
+              <button class="iconbtn" data-action="day-next" aria-label="Next day"><span class="material-symbols-outlined" style="font-size:16px">chevron_right</span></button>
+            </span>
+            <button class="btn small" data-action="day-today" id="jumpTodayBtn" style="display:none">Jump to today</button>
+          </div>
+        </div>
+        <div class="head-actions" style="display:none">
+          <button class="btn" data-action="open-habit"><span class="material-symbols-outlined" style="font-size:18px">add</span>New habit</button>
+          <button class="btn primary" data-action="open-task"><span class="material-symbols-outlined" style="font-size:18px">add</span>New task</button>
+        </div>
+      </div>
+      <div class="today-grid">
+        <div class="today-main">
+          <section class="dash-card">
+            <div class="dash-head">
+              <div class="dash-title"><h2>Habits due</h2><span class="count-badge" id="todayHabitCount"></span></div>
+              <span class="muted small" id="todayHint"></span>
+            </div>
+            <div id="todayHabits"></div>
+          </section>
+          <section class="dash-card">
+            <div class="dash-head">
+              <div class="dash-title"><h2>Tasks for this day</h2><span class="count-badge" id="todayTaskCount"></span></div>
+            </div>
+            <form class="quickadd" id="quickTodayForm">
+              <div class="quickadd-bar">
+                <label class="quickadd-label">
+                  <span class="sr-only">Quick add a task for this day</span>
+                  <input type="text" id="quickTodayInput" placeholder="Quick add a task for this day... (Enter to save)" autocomplete="off">
+                </label>
+                <button class="btn primary quick-send" type="submit" aria-label="Add task"><span class="material-symbols-outlined" style="font-size:17px">send</span></button>
+              </div>
+              <div class="quickadd-options" id="quickAddOptions">
+                <div class="quick-pop-wrap">
+                  <button type="button" id="taskTagTrigger" class="quick-chip" aria-expanded="false" aria-haspopup="listbox">
+                    <span class="quick-chip-ic"><span id="taskTagTriggerIcon" class="material-symbols-outlined" style="font-size:14px">sell</span></span>
+                    <span id="taskTagTriggerLabel">Tag</span>
+                  </button>
+                  <div id="taskTagMenu" class="quick-menu tag-menu" role="dialog" aria-label="Select or create task tag">
+                    <input id="taskTagSearch" type="text" placeholder="Search tags..." class="tag-search-input">
+                    <div id="taskTagList" class="tag-list tag-scrollbar" role="listbox" aria-label="Task tags"></div>
+                    <div class="tag-create-sec">
+                      <button type="button" id="customTagToggleBtn" class="tag-create-toggle"><span class="material-symbols-outlined" style="font-size:16px">add</span><span>New custom tag</span></button>
+                      <div id="customTagCreator" class="tag-creator">
+                        <div class="tag-creator-row">
+                          <span class="tag-creator-preview"><span id="customTagPreviewIcon" class="material-symbols-outlined" style="font-size:16px">sell</span></span>
+                          <input id="customTagName" type="text" maxlength="20" placeholder="Tag name..." class="tag-creator-name">
+                          <button type="button" id="customTagAddBtn" class="tag-creator-add">Add</button>
+                        </div>
+                        <input id="customTagIconSearch" type="text" placeholder="Search 43 icons..." class="tag-icon-search">
+                        <div id="customTagIconGrid" class="tag-icon-grid"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="quick-pop-wrap">
+                  <button type="button" id="taskPriorityTrigger" class="quick-chip" aria-expanded="false" aria-haspopup="listbox">
+                    <span id="taskPriorityTriggerIcon" class="quick-chip-ic"></span>
+                    <span id="taskPriorityTriggerLabel">Priority</span>
+                  </button>
+                  <div id="taskPriorityMenu" class="quick-menu" role="listbox" aria-label="Select task priority"></div>
+                </div>
+              </div>
+            </form>
+            <div id="todayTasks"></div>
+          </section>
+        </div>
+        <div class="today-side">
+          <section class="dash-card" id="todayMomentumCard">
+            <div class="dash-head">
+              <div>
+                <h2 style="font-size:18px">Daily momentum</h2>
+                <div class="muted small">Your rhythm for today</div>
+              </div>
+              <span class="momentum-pct" id="todayPct">0%</span>
+            </div>
+            <div class="track" style="height:10px"><div class="fill" id="todayProgressBar" style="width:0%"></div></div>
+            <div class="metrics3">
+              <div class="metric-tile"><span class="mk">Habits</span><span class="mv" id="metricHabits">0 / 0</span></div>
+              <div class="metric-tile"><span class="mk">Tasks</span><span class="mv" id="metricTasks">0 / 0</span></div>
+              <div class="metric-tile"><span class="mk">Top streak</span><span class="mv" id="metricStreak" style="color:var(--accent)">0 days</span></div>
+            </div>
+          </section>
+          <section class="dash-card" id="todayFocusCard">
+            <div class="mini-focus-head">
+              <div class="mini-focus-title">
+                <button type="button" class="mini-focus-ic" data-action="focus-open" title="Open focus timer" aria-label="Open focus timer"><span class="material-symbols-outlined" style="font-size:18px">timer</span></button>
+                <div>
+                  <div class="mini-focus-name">Focus timer</div>
+                  <div class="muted small mini-focus-sub" id="miniFocusSubtitle">Deep work session</div>
+                </div>
+              </div>
+              <span class="mini-focus-time" id="miniFocusTime">00:25:00</span>
+            </div>
+            <div class="focus-switchbar">
+              <div class="focus-switcher" role="tablist" aria-label="Focus timer slides">
+                <button type="button" role="tab" aria-selected="true" class="focus-slide-tab sel" data-focus-slide="0">Pomodoro</button>
+                <button type="button" role="tab" aria-selected="false" class="focus-slide-tab" data-focus-slide="1">Timer</button>
+              </div>
+              <div class="focus-slide-nav">
+                <button type="button" id="focusSlidePrev" class="focus-nav-btn" aria-label="Previous slide"><span class="material-symbols-outlined" style="font-size:15px">chevron_left</span></button>
+                <div class="focus-slide-dots" aria-hidden="true"><span class="focus-slide-dot active" data-focus-dot="0"></span><span class="focus-slide-dot" data-focus-dot="1"></span></div>
+                <button type="button" id="focusSlideNext" class="focus-nav-btn" aria-label="Next slide"><span class="material-symbols-outlined" style="font-size:15px">chevron_right</span></button>
+              </div>
+            </div>
+            <div class="focus-slide active" id="focusSlide0">
+              <div class="focus-sec">
+                <div class="focus-sec-head"><span class="focus-sec-label">Focus time</span></div>
+                <div class="quick-pop-wrap">
+                  <button type="button" id="focusTaskTrigger" class="focus-task-btn" aria-expanded="false" aria-haspopup="listbox">
+                    <span class="focus-task-btn-l">
+                      <span class="material-symbols-outlined" style="font-size:16px;color:var(--accent)">center_focus_strong</span>
+                      <span class="focus-task-btn-lab">Focusing on:</span>
+                      <span id="focusTaskLabel" class="focus-task-btn-val">Deep work (unlinked)</span>
+                    </span>
+                    <span class="material-symbols-outlined" style="font-size:16px;color:var(--muted)">expand_more</span>
+                  </button>
+                  <div id="focusTaskMenu" class="quick-menu focus-task-menu" role="listbox" aria-label="Select task to focus on"></div>
+                </div>
+                <div class="mini-runway">
+                  <div class="mini-runway-top">
+                    <div class="mini-runway-status">
+                      <span id="miniStatusDot" class="mini-status-dot"></span>
+                      <span id="miniStatusLabel" class="mini-status-label">Ready to focus</span>
+                    </div>
+                    <span id="miniPctLeft" class="mini-pct-left">100% left</span>
+                  </div>
+                  <div class="mini-runway-track">
+                    <div id="miniTimerBar" class="mini-runway-fill"></div>
+                    <div class="mini-runway-mile" style="left:25%"></div>
+                    <div class="mini-runway-mile" style="left:50%"></div>
+                    <div class="mini-runway-mile" style="left:75%"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="focus-sec pomo-sec">
+                <div class="focus-sec-head">
+                  <span class="focus-sec-label">Pomodoro</span>
+                  <span class="pomo-head-right">
+                    <span id="miniLockBadge" class="mini-lock-badge"><span class="material-symbols-outlined" style="font-size:12px">lock</span><span>Locked</span></span>
+                    <span>Rounds &amp; breaks</span>
+                  </span>
+                </div>
+                <div class="pomo-row">
+                  <div class="pomo-mode-tabs" role="tablist" aria-label="Pomodoro mode">
+                    <button type="button" role="tab" aria-selected="true" class="pomo-mode-btn sel" data-pomo-mode="focus">Focus</button>
+                    <button type="button" role="tab" aria-selected="false" class="pomo-mode-btn" data-pomo-mode="short">Short break</button>
+                    <button type="button" role="tab" aria-selected="false" class="pomo-mode-btn" data-pomo-mode="long">Long break</button>
+                  </div>
+                  <div class="quick-pop-wrap">
+                    <button type="button" id="miniPomoCycles" class="mini-cycles-btn" aria-expanded="false" aria-haspopup="listbox" title="Set how many focus rounds before a long break">
+                      <span id="miniPomoDots" class="mini-pomo-dots"></span>
+                      <span id="miniPomoRoundLabel" class="mini-pomo-round">1/4</span>
+                      <span class="material-symbols-outlined" style="font-size:14px;color:var(--muted)">expand_more</span>
+                    </button>
+                    <div id="miniPomoIntervalMenu" class="quick-menu pomo-interval-menu" role="listbox" aria-label="Long break after how many rounds">
+                      <span class="pomo-interval-head">Long break after</span>
+                      <div id="miniPomoIntervalOptions" class="pomo-interval-opts"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="focus-slide" id="focusSlide1">
+              <div class="focus-sec-head">
+                <span class="focus-sec-label">Quick presets</span>
+                <div class="mini-presets">
+                  <button type="button" class="mini-preset" data-action="focus-dur" data-min="15">15m</button>
+                  <button type="button" class="mini-preset" data-action="focus-dur" data-min="25">25m</button>
+                  <button type="button" class="mini-preset" data-action="focus-dur" data-min="45">45m</button>
+                </div>
+              </div>
+            </div>
+            <div class="mini-drumbox" id="miniDrumbox">
+              <div class="mini-drum-band"></div>
+              <div class="mini-drum-fade top"></div>
+              <div class="mini-drum-fade bottom"></div>
+              <span class="mini-drum-colon" aria-hidden="true">:</span>
+              <div class="mini-drums">
+                <div class="mini-drum-col">
+                  <div class="mini-drum" id="miniDrumHr" role="listbox" aria-label="Focus hours"></div>
+                  <span class="mini-drum-unit">hr</span>
+                </div>
+                <div class="mini-drum-col">
+                  <div class="mini-drum" id="miniDrumMin" role="listbox" aria-label="Focus minutes"></div>
+                  <span class="mini-drum-unit">min</span>
+                </div>
+              </div>
+            </div>
+            <div class="mini-actions-row">
+              <button type="button" class="btn mini-reset" data-action="focus-reset"><span class="material-symbols-outlined" style="font-size:16px">restart_alt</span>Reset</button>
+              <button type="button" class="btn primary mini-start-btn" data-action="focus-startpause"><span id="miniFocusIcon" class="material-symbols-outlined" style="font-size:16px">play_arrow</span><span id="miniFocusLabel">Start focus</span></button>
+            </div>
+          </section>
+          <section class="dash-card focus-log-card" aria-labelledby="focusLogHeading">
+            <div class="focus-log-head">
+              <div class="dash-title">
+                <h2 id="focusLogHeading">Focus log</h2>
+                <span class="count-badge" id="focusLogCount">0 sessions</span>
+              </div>
+              <div class="focus-log-right">
+                <span id="focusLogTotal" class="focus-log-total">0m focused</span>
+                <button type="button" id="focusLogClearBtn" class="focus-log-clear" title="Clear today's focus log">Clear</button>
+              </div>
+            </div>
+            <div id="focusLogList" class="focus-log-list"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HABITS ================= -->
+    <section class="view" id="view-habits">
+      <div class="view-head">
+        <div><h1>Habits</h1><div class="sub">Small repeats, tracked honestly. Streaks count consecutive <i>due</i> days — rest days don't break them.</div></div>
+        <div class="head-actions"><button class="btn primary" data-action="open-habit">+ New habit</button></div>
+      </div>
+      <div id="habitsGrid"></div>
+      <div id="archivedWrap"></div>
+    </section>
+
+    <!-- ================= TASKS ================= -->
+    <section class="view" id="view-tasks">
+      <div class="view-head">
+        <div><h1>Tasks</h1><div class="sub" id="tasksSub">Everything you need to get done, sorted by what matters.</div></div>
+        <div class="head-actions">
+          <button class="btn small ghost" data-action="clear-completed" id="clearDoneBtn" style="display:none">Clear completed</button>
+          <button class="btn primary" data-action="open-task">+ New task</button>
+        </div>
+      </div>
+      <form class="quickadd" id="quickTaskForm">
+        <div class="searchbox"><svg class="mag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><input type="text" id="taskSearch" placeholder="Search tasks, notes, tags…  ( / )" autocomplete="off"></div>
+        <input type="text" id="quickTaskInput" placeholder="Quick add for today…  (Enter to save)" autocomplete="off" style="flex:1.2">
+        <button class="btn primary" type="submit">Add</button>
+      </form>
+      <div class="chips" id="taskFilterChips"></div>
+      <div class="chips" id="taskTagChips"></div>
+      <div id="tasksList"></div>
+    </section>
+
+    <!-- ================= CALENDAR ================= -->
+    <section class="view" id="view-calendar">
+      <div class="view-head">
+        <div><h1>Calendar</h1><div class="sub">Tap any day to see and check in its habits and tasks.</div></div>
+      </div>
+      <div class="card">
+        <div class="cal-head">
+          <button class="iconbtn" data-action="cal-prev" aria-label="Previous month">‹</button>
+          <h2 id="calTitle"></h2>
+          <button class="btn small" data-action="cal-today">Today</button>
+          <button class="iconbtn" data-action="cal-next" aria-label="Next month">›</button>
+        </div>
+        <div class="cal-dow" style="display:grid;grid-template-columns:repeat(7,1fr);gap:7px">
+          <span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="legend">
+          <span><i style="background:#10b981"></i>Habit done</span>
+          <span><i style="background:#f59e0b"></i>Habit due</span>
+          <span><i style="background:#0ea5e9"></i>Task due</span>
+          <span><i style="background:var(--red)"></i>Task overdue</span>
+        </div>
+      </div>
+      <div id="calDetail" style="margin-top:18px"></div>
+    </section>
+
+    <!-- ================= STATS ================= -->
+    <section class="view" id="view-stats">
+      <div class="view-head">
+        <div>
+          <h1>Weekly analytics</h1>
+          <div class="today-subrow">
+            <span class="sub" id="weekRangeLabel"></span>
+            <span class="day-switcher">
+              <button class="iconbtn" data-action="week-prev" aria-label="Previous week"><span class="material-symbols-outlined" style="font-size:16px">chevron_left</span></button>
+              <span class="todaylbl" id="weekSwitchLabel">This week</span>
+              <button class="iconbtn" data-action="week-next" aria-label="Next week"><span class="material-symbols-outlined" style="font-size:16px">chevron_right</span></button>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <section class="weekly-kpis" aria-label="Weekly summary metrics">
+        <article class="kpi-card">
+          <span class="kpi-label">Weekly completion</span>
+          <div class="kpi-value-row">
+            <span class="kpi-value primary" id="kpiCompletion">0%</span>
+            <span class="kpi-pill" id="kpiDeltaPill">+0% vs last wk</span>
+          </div>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Habits logged</span>
+          <div class="kpi-value-row">
+            <span class="kpi-value" id="kpiHabitsLogged">0 / 0</span>
+            <span class="kpi-sub" id="kpiPerfectDays">0 perfect days</span>
+          </div>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Tasks finished</span>
+          <div class="kpi-value-row">
+            <span class="kpi-value" id="kpiTasksFinished">0</span>
+            <span class="kpi-sub" id="kpiHighPriority">0 high priority</span>
+          </div>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Deep focus time</span>
+          <div class="kpi-value-row">
+            <span class="kpi-value" id="kpiFocusTime">0m</span>
+            <span class="kpi-sub mono" id="kpiFocusSessions">0 sessions</span>
+          </div>
+        </article>
+      </section>
+
+      <div class="weekly-grid">
+        <div class="weekly-main">
+          <section class="dash-card">
+            <div class="dash-head">
+              <div class="dash-title">
+                <div>
+                  <h2>Daily rhythm</h2>
+                  <p class="settings-sub">Completion rate across habits and tasks</p>
+                </div>
+              </div>
+              <div class="chart-tabs" role="tablist" aria-label="Chart metric filter">
+                <button type="button" class="chart-tab sel" data-action="chart-mode" data-mode="combined" aria-selected="true">Combined</button>
+                <button type="button" class="chart-tab" data-action="chart-mode" data-mode="habits" aria-selected="false">Habits</button>
+                <button type="button" class="chart-tab" data-action="chart-mode" data-mode="tasks" aria-selected="false">Tasks</button>
+              </div>
+            </div>
+            <div id="weeklyBars" class="weekly-bars"></div>
+            <div id="weeklyDaySummary" class="weekly-day-summary"></div>
+          </section>
+
+          <section class="dash-card">
+            <div class="dash-head">
+              <div class="dash-title">
+                <div>
+                  <h2>Habit consistency</h2>
+                  <p class="settings-sub" id="habitMatrixSub">Mon – Sun check-ins per routine</p>
+                </div>
+              </div>
+              <span class="count-badge" id="weeklyHabitsActiveBadge">0 active</span>
+            </div>
+            <div id="habitMatrix" class="habit-matrix"></div>
+          </section>
+        </div>
+
+        <div class="weekly-side">
+          <section class="dash-card">
+            <div class="dash-head">
+              <div>
+                <h2 class="weekly-title-lg">Focus by category</h2>
+                <p class="settings-sub" id="focusCatSub">0 minutes logged this week</p>
+              </div>
+              <span class="focus-cat-ic"><span class="material-symbols-outlined" style="font-size:18px">timer</span></span>
+            </div>
+            <div id="focusCatRows" class="focus-cat-rows"></div>
+          </section>
+
+          <section class="dash-card insight-card">
+            <div class="insight-head">
+              <span class="insight-ic"><span class="material-symbols-outlined" style="font-size:20px">insights</span></span>
+              <div>
+                <h2 class="weekly-title-md" id="weeklyPeakTitle">Strongest window</h2>
+                <p class="settings-sub" id="weeklyPeakText"></p>
+              </div>
+            </div>
+            <div>
+              <button type="button" class="btn small" data-action="export-week-csv"><span class="material-symbols-outlined" style="font-size:16px">download</span>Export CSV</button>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="card data-card" id="dataCard" style="margin-top:24px">
+        <h3 style="margin:0 0 4px;font-size:16px">Data, reminders &amp; theme</h3>
+        <div class="muted small">Your data never leaves this device unless you export it. A JSON backup restores everything on any browser.</div>
+        <div class="form-row" style="margin-top:16px">
+          <div class="field" style="margin:0">
+            <label class="flabel">Theme — pick a look</label>
+            <div class="theme-picker" id="themePicker"></div>
+            <div class="hint">Applies to the whole app instantly. The Theme button in the sidebar opens the same choices as a popup.</div>
+          </div>
+          <div class="field" style="margin:0">
+            <label class="flabel">Daily reminder</label>
+            <div class="switchrow">
+              <label style="display:inline-flex;gap:8px;align-items:center;font-weight:700;cursor:pointer">
+                <input type="checkbox" id="reminderEnabled" style="width:19px;height:19px;accent-color:var(--accent)"> Notify me at
+              </label>
+              <input type="time" id="reminderTime" value="18:00">
+            </div>
+            <div class="hint">While Momentum is open, you'll get a nudge with what's left today. Requires browser notification permission.</div>
+            <button type="button" class="btn small" id="testNotifyBtn" style="margin-top:8px">🔔 Send test notification</button>
+          </div>
+        </div>
+        <div class="row">
+          <button class="btn small" data-action="export-data">⬇ Export backup (JSON)</button>
+          <button class="btn small" data-action="import-data">⬆ Import backup</button>
+          <button class="btn small amber" data-action="sample-data">★ Load sample data</button>
+          <button class="btn small danger" data-action="clear-data">✕ Erase everything</button>
+        </div>
+        <div class="hint" id="dataStatsLine" style="margin-top:12px"></div>
+      </div>
+    
+    </section>
+    <!-- ================= SETTINGS ================= -->
+    <section class="view" id="view-settings">
+      <div class="view-head">
+        <div><h1>Settings &amp; preferences</h1></div>
+        <span id="settingsSaveToast" class="settings-save-toast" role="status"><span class="material-symbols-outlined" style="font-size:16px">check_circle</span><span>Preferences saved</span></span>
+      </div>
+
+      <section class="dash-card settings-card" aria-labelledby="settingsProfileHeading">
+        <div class="settings-head">
+          <h2 id="settingsProfileHeading">Profile &amp; daily rhythm</h2>
+          <p class="settings-sub">Personalize greetings and weekly boundaries</p>
+        </div>
+        <div class="settings-grid2">
+          <div>
+            <label class="settings-label" for="displayNameInput">Display name</label>
+            <input id="displayNameInput" type="text" class="settings-input" value="Alex" maxlength="40">
+          </div>
+          <div>
+            <span class="settings-label">Week starts on</span>
+            <div class="week-start-seg" role="group" aria-label="Week starts on">
+              <button type="button" class="week-start-btn sel" data-week-start="Monday" aria-selected="true">Monday</button>
+              <button type="button" class="week-start-btn" data-week-start="Sunday" aria-selected="false">Sunday</button>
+            </div>
+          </div>
+        </div>
+        <div class="settings-rowline">
+          <div>
+            <span class="settings-label" style="margin-bottom:2px">Day resets at</span>
+            <p class="settings-sub">Resets at 12:00 AM by default; turn on to set a custom rollover time</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex:none">
+            <span id="dayResetBadge" class="day-reset-badge">12:00 AM</span>
+            <input id="dayResetTime" type="time" value="00:00" aria-label="Custom day reset time" class="day-reset-time" style="display:none">
+            <button type="button" id="dayResetToggle" class="day-reset-switch" role="switch" aria-checked="false" aria-label="Toggle custom day reset time"><span class="day-reset-knob"></span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="dash-card settings-card" aria-labelledby="settingsAppearanceHeading">
+        <div class="settings-head">
+          <h2 id="settingsAppearanceHeading">Appearance &amp; color wash</h2>
+          <p class="settings-sub">Choose your preferred canvas palette</p>
+        </div>
+        <div id="themeSwatches" class="theme-swatches"></div>
+      </section>
+
+      <section class="dash-card settings-card" aria-labelledby="settingsDataHeading">
+        <div class="settings-head settings-data-head">
+          <div>
+            <h2 id="settingsDataHeading">Data &amp; local backup</h2>
+            <p class="settings-sub">All habits, tasks, and focus logs stay privately on this device</p>
+          </div>
+          <span class="settings-local-pill"><i></i><span>Local-only</span></span>
+        </div>
+        <div class="settings-data-btns">
+          <button type="button" class="btn small" id="installAppBtn" style="display:none"><span class="material-symbols-outlined" style="font-size:16px">install_mobile</span>Install app</button>
+          <button class="btn small" data-action="export-data"><span class="material-symbols-outlined" style="font-size:16px">download</span>Export JSON backup</button>
+          <button class="btn small" data-action="import-data"><span class="material-symbols-outlined" style="font-size:16px">upload</span>Import backup</button>
+          <button type="button" class="btn small danger" id="signOutBtn"><span class="material-symbols-outlined" style="font-size:16px">logout</span>Sign out</button>
+        </div>
+        <div class="settings-danger">
+          <div>
+            <p class="settings-danger-title">Reset all local data</p>
+            <p class="settings-sub">Permanently clear habits, task history, and focus logs from this browser</p>
+          </div>
+          <button type="button" id="resetDataBtn" class="reset-data-btn"><span class="material-symbols-outlined" style="font-size:16px">delete_forever</span><span class="reset-data-label">Clear all data</span></button>
+        </div>
+      </section>
+    </section>
+
+  </main>
+</div>
+
+<!-- mobile bottom nav -->
+<nav class="bottomnav" aria-label="Primary">
+  <span class="navwrap"><button class="navbtn active" data-action="nav" data-view="today"><span class="material-symbols-outlined ic">wb_sunny</span>Today<span class="badge badge-today"></span></button></span>
+  <span class="navwrap"><button class="navbtn" data-action="nav" data-view="habits"><span class="material-symbols-outlined ic">local_fire_department</span>Habits</button></span>
+  <span class="navwrap"><button class="navbtn" data-action="nav" data-view="tasks"><span class="material-symbols-outlined ic">check_box</span>Tasks<span class="badge badge-tasks danger"></span></button></span>
+  <span class="navwrap"><button class="navbtn" data-action="nav" data-view="calendar"><span class="material-symbols-outlined ic">calendar_month</span>Calendar</button></span>
+  <span class="navwrap"><button class="navbtn" data-action="nav" data-view="stats"><span class="material-symbols-outlined ic">bar_chart</span>Stats</button></span>
+</nav>
+
+<!-- ================= THEME POPUP ================= -->
+<div class="theme-pop-root" id="themePopRoot">
+  <div class="theme-pop" id="themePop" role="dialog" aria-label="Choose theme">
+    <div class="theme-pop-head">
+      <span class="ftitle">Theme</span>
+      <button class="mini-btn" data-action="theme-toggle" aria-label="Close theme picker">✕</button>
+    </div>
+    <div class="theme-pop-list" id="themePopList"></div>
+  </div>
+</div>
+
+<!-- ================= HABIT MODAL ================= -->
+<div class="modal-overlay" id="habitModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="habitModalTitle">
+    <h2 id="habitModalTitle">New habit</h2>
+    <button type="button" class="iconbtn modal-close" data-action="close-modal" data-modal="habitModal" aria-label="Close">✕</button>
+    <div class="msub">One small repeatable thing. You can check it in multiple times a day if it has a target.</div>
+    <form id="habitForm">
+      <div class="field"><label class="flabel" for="hName">Name *</label><input type="text" id="hName" placeholder="e.g. Drink water, Read, Workout…" autocomplete="off"></div>
+      <div class="form-row">
+        <div class="field"><label class="flabel" for="hTarget">Target per day</label><input type="number" id="hTarget" min="1" max="999" value="1"></div>
+        <div class="field"><label class="flabel" for="hUnit">Unit (optional)</label><input type="text" id="hUnit" placeholder="glasses, pages, minutes…"></div>
+      </div>
+      <div class="field">
+        <label class="flabel">How often is it due?</label>
+        <div class="freq-grid">
+          <label class="freq-opt"><input type="radio" name="freqType" value="daily" checked><div class="fo-box">Every day<small>Simple daily streak</small></div></label>
+          <label class="freq-opt"><input type="radio" name="freqType" value="weekdays"><div class="fo-box">Specific weekdays<small>e.g. Mon · Wed · Fri</small></div></label>
+          <label class="freq-opt"><input type="radio" name="freqType" value="weekly"><div class="fo-box">X times per week<small>Any days — weekly goal</small></div></label>
+          <label class="freq-opt"><input type="radio" name="freqType" value="interval"><div class="fo-box">Every N days<small>e.g. every 2 days</small></div></label>
+        </div>
+        <div id="weekdayWrap" style="display:none;margin-top:12px"><div class="wd-pills" id="weekdayPills"></div></div>
+        <div id="weeklyWrap" style="display:none;margin-top:12px" class="form-row">
+          <div class="field" style="margin:0"><label class="flabel" for="hWeeklyCount">Times per week</label><input type="number" id="hWeeklyCount" min="1" max="7" value="3"></div>
+          <div class="hint" style="align-self:end">A “day” counts when you reach the daily target. The streak counts consecutive weeks you hit this goal.</div>
+        </div>
+        <div id="intervalWrap" style="display:none;margin-top:12px" class="form-row">
+          <div class="field" style="margin:0"><label class="flabel" for="hInterval">Every N days</label><input type="number" id="hInterval" min="2" max="30" value="2"></div>
+          <div class="hint" style="align-self:end">Counted from the day you create the habit.</div>
+        </div>
+      </div>
+      <div class="field"><label class="flabel">Icon</label><div class="pick-grid" id="iconGrid"></div></div>
+      <div class="field"><label class="flabel">Colour</label><div class="pick-grid" id="colorGrid"></div></div>
+      <div class="field" style="margin:0"><label class="flabel" for="hNote">Note (optional)</label><textarea id="hNote" placeholder="Why this habit? Any trick that helps you stick to it…"></textarea></div>
+      <div class="modal-foot">
+        <button type="button" class="btn danger small" id="habitDeleteBtn" style="display:none">✕ Delete habit</button>
+        <div class="spacer"></div>
+        <button type="button" class="btn" data-action="close-modal" data-modal="habitModal">Cancel</button>
+        <button type="submit" class="btn primary" id="habitSaveBtn">Save habit</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ================= TASK MODAL ================= -->
+<div class="modal-overlay drawer-overlay" id="taskModal">
+  <div class="modal task-drawer" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+    <header class="drawer-head">
+      <div class="drawer-titlewrap">
+        <div class="drawer-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg></div>
+        <div>
+          <h2 id="taskModalTitle">New task</h2>
+          <div class="msub">Give it a due date and a next step — future you says thanks.</div>
+        </div>
+      </div>
+      <button type="button" class="mini-btn focus-close drawer-close" data-action="close-modal" data-modal="taskModal" aria-label="Close">✕</button>
+    </header>
+    <form id="taskForm" class="drawer-body">
+      <div class="field">
+        <div class="title-label-row"><label class="flabel" for="tTitle" style="margin:0">Title <span class="req-star">*</span></label><span id="titleStatus">Ready</span></div>
+        <input type="text" id="tTitle" placeholder="e.g. Book dentist, Finish report…" autocomplete="off">
+      </div>
+      <div class="field"><label class="flabel">Priority</label>
+        <div class="seg" id="prioritySeg">
+          <button type="button" data-action="priority-pick" data-val="high" class="p-high"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>High</button>
+          <button type="button" data-action="priority-pick" data-val="med" class="p-med active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>Medium</button>
+          <button type="button" data-action="priority-pick" data-val="low" class="p-low"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>Low</button>
+        </div>
+      </div>
+      <section class="sched-card">
+        <div class="sched-row">
+          <div class="sched-head">
+            <span class="sched-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Due date</span>
+            <span class="sched-datewrap">
+                          </span>
+          
+            <button type="button" class="sched-summary sched-summary-btn sched-date-btn" id="dueDateTrigger" data-action="due-pick"><span id="dueDateDisplay">No date</span><span class="due-rel-badge" id="dueRelBadge" style="display:none"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+              <button type="button" class="due-clear-btn" id="dueClearBtn" data-action="due-clear" title="Clear due date" aria-label="Clear due date" style="display:none">✕</button>
+          <input type="date" id="tDue" class="sr-only-input" aria-label="Pick due date">
+          </div>
+        </div>
+        <div class="sched-row sched-remind-row">
+          <span class="sched-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 0 3.46 0"/></svg>Remind me</span>
+          <button type="button" class="sched-summary sched-summary-btn" id="reminderSummaryBtn" data-action="remind-pick" title="Set reminder date and time"><span id="reminderSummary">No reminder</span></button>
+          <input type="datetime-local" id="tRemind" class="sr-only-input" aria-label="Reminder date and time">
+        </div>
+        <div class="sched-row sched-remind-row">
+          <span class="sched-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>Repeat</span>
+          <button type="button" class="sched-summary sched-summary-btn" id="repeatSummaryBtn" data-action="repeat-pick" title="How often this task repeats"><span id="repeatSummary">Doesn't repeat</span></button>
+          <select id="tRecurrence" class="sr-only-input" aria-label="Repeat when done">
+            <option value="">Doesn't repeat</option>
+            <option value="daily">Every day</option>
+            <option value="weekdays">Every weekday (Mon–Fri)</option>
+            <option value="weekly">Every week</option>
+          </select>
+        </div>
+<div class="sched-row">
+        <div class="sched-head"><span class="sched-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><polyline points="12 7 12 12 15.5 14"/></svg>Time Estimate</span><button type="button" class="sched-summary sched-summary-btn" id="estSummary" data-action="est-focus" title="Set estimate in minutes">No estimate</button></div>
+        <div class="est-row">
+          <div class="est-custom"><input type="number" id="tEst" min="0" max="10000" placeholder="—" aria-label="Custom minutes"><span>min</span></div>
+        </div>
+      </div>
+      </section>
+      <div class="field">
+        <div class="sec-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>Tags</div>
+        <div class="tag-box" id="tagBox">
+          <span id="tagChips" style="display:contents"></span>
+          <input type="text" id="customTagInput" placeholder="+ Custom…" autocomplete="off" aria-label="Custom tag">
+          <input type="text" id="tTag" class="sr-only-input" aria-label="Project or tag">
+        </div>
+      </div>
+            <div class="field">
+        <div class="sec-label-row"><span class="sec-label" style="margin:0">Subtasks</span><span class="sub-badge" id="subtaskCountBadge" style="display:none"></span></div>
+        <div id="subEditList"></div>
+        <div class="sub-add">
+          <input type="text" id="subInput" placeholder="Add a next step...  (Enter)" autocomplete="off">
+          <button type="button" class="sub-add-btn" data-action="subtask-add">+ Add</button>
+        </div>
+      </div>
+      <div class="field" style="margin:0"><label class="flabel" for="tNotes">Notes</label><textarea id="tNotes" placeholder="Details, links, context…" rows="3"></textarea></div>
+      <div id="taskDeleteRow" style="display:none;margin-top:16px"><button type="button" class="btn danger small" id="taskDeleteBtn">✕ Delete task</button></div>
+    </form>
+    <footer class="drawer-foot">
+      <div class="drawer-shortcut"><kbd>Ctrl</kbd><span>+</span><kbd>Enter</kbd></div>
+      <div class="drawer-actions">
+        <button type="button" class="btn" data-action="close-modal" data-modal="taskModal">Cancel</button>
+        <button type="submit" form="taskForm" class="btn primary" id="taskSaveBtn">Create task</button>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+<canvas id="confetti"></canvas>
+<div id="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
